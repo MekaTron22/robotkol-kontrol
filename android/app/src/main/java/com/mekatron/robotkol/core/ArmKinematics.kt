@@ -32,12 +32,26 @@ object ArmKinematics {
     const val ELBOW_MOUNT_DEG = 90.0
 
     /**
-     * Segment boyları (görsel oran, üst kol = 1).
-     * elbowOffset: dirsek noktasındaki sağa çıkıntı (üst kola dik). Gerçek ölçü gelince güncellenir.
+     * Kolun gerçek ölçüleri (mm), Rover_Montaj.STEP'teki eklem eksenlerinden:
+     *  - UPPER_MM: omuz ekseninden üst kol gövdesinin orta ekseni boyunca çıkıntının başladığı köşeye.
+     *    Gövdenin iki uzun kenarı 97,1° ve 102,9° eğimli; orta eksen 100,0° ve omuz ekseninden geçiyor.
+     *  - ELBOW_OFFSET_MM: köşeden dirsek eksenine, gövde eksenine dik ve sağa (ileri).
+     *    UPPER_MM ile birlikte omuz–dirsek eksen mesafesi 200,0 mm'yi verir.
+     *  - FORE_MM: dirsek ekseninden bilek (pitch) eksenine.
+     *  - HAND_MM: bilek ekseninden parmak uçlarına (kavrama noktası değil, parmak ucu).
+     */
+    const val UPPER_MM = 194.3
+    const val ELBOW_OFFSET_MM = 47.5
+    const val FORE_MM = 140.0
+    const val HAND_MM = 133.7
+
+    /**
+     * Segment boyları (görsel oran, üst kol = 1), gerçek ölçülerden (UPPER_MM ... HAND_MM).
+     * elbowOffset: dirsek noktasındaki sağa çıkıntı (üst kola dik).
      */
     data class Lengths(
-        val upper: Double = 1.0, val fore: Double = 0.9, val hand: Double = 0.45,
-        val elbowOffset: Double = 0.28,
+        val upper: Double = 1.0, val fore: Double = FORE_MM / UPPER_MM, val hand: Double = HAND_MM / UPPER_MM,
+        val elbowOffset: Double = ELBOW_OFFSET_MM / UPPER_MM,
     ) {
         val reach get() = sqrt(upper * upper + elbowOffset * elbowOffset) + fore + hand
     }

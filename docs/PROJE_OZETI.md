@@ -616,7 +616,7 @@ Android Studio ile `android/` klasörünü açmak da yeterlidir.
 | 6 | 3S pil 12.6 V | Uno VIN için sınırda, regülatör ısınır | İsteğe bağlı 7–9 V buck |
 | 7 | Far LED'leri | 4 LED'i doğrudan pinden sürmek pin akımını aşar | NPN transistör / MOSFET |
 | 8 | Pil izleme yok | Pil gerilimi ölçülmüyor | İleride bölücü + A0 ile eklenebilir |
-| 9 | Kinematik oranları görsel | Segment boyları ve dirsek çıkıntısı gerçek kol ölçüleri değil | Gerçek ölçüler `ArmKinematics.Lengths`'e girilebilir |
+| 9 | Dirsek montaj açısı kabul | Segment boyları STEP'ten alındı; `ELBOW_MOUNT_DEG` hâlâ 90° kabul | Servo 90°'de açı ölçülüp girilecek |
 | 10 | APK debug imzalı | Play Store'a uygun değil | Gerekirse sürüm anahtarı oluşturulur |
 | 11 | Yalnız Android | HC-05 klasik Bluetooth; iOS desteklemez | iOS için HM-10 (BLE) gerekir |
 
@@ -678,7 +678,8 @@ robotkol-kontrol/
 
 - [ ] §14'teki saha testleri (güç, kalibrasyon, yön, sınırlar, duruşlar, sürüş, güvenlik, yük).
 - [ ] Sahada doğrulanan duruş açılarının `PoseLibrary.kt` ve firmware `JOINT_HOME`'a işlenmesi.
-- [ ] Dirsek montaj açısını (`ArmKinematics.ELBOW_MOUNT_DEG`) ve çıkıntı boyunu (`Lengths.elbowOffset`) gerçek koldan ölç.
+- [x] Segment boyları ve dirsek çıkıntısı STEP'ten alındı (`ArmKinematics.UPPER_MM = 194.3`, `ELBOW_OFFSET_MM = 47.5`, `FORE_MM = 140.0`, `HAND_MM = 133.7`).
+- [ ] Dirsek montaj açısını (`ArmKinematics.ELBOW_MOUNT_DEG`) gerçek koldan ölç (servo 90°'de ön kol ile üst kol gövdesi arasındaki açı).
 - [ ] Sahada bulunan eklem sınırlarını Eklem sınırları ekranından kaydet; gerekirse donanım sınırlarını (slave + `Joint.kt`) daralt.
 - [ ] İsteğe bağlı: gerçek segment boyları, pil gerilimi telemetrisi, far için transistör.
 - [ ] Repoyu public yapmak (GitHub → Settings → General → Danger Zone → Change visibility).
