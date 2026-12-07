@@ -267,9 +267,10 @@ class ArmView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = nul
         val r = Math.toRadians(absDeg)
         val ux = cos(r).toFloat(); val uy = -sin(r).toFloat()   // ekran yönü
         val nx = -uy; val ny = ux
-        val x = sx(tip); val y = sy(tip)
         val spread = d(6f) + gripOpen * d(14f)
         val l = d(22f)
+        // HAND_MM parmak ucuna kadar ölçülü: çeneler uçta BİTER (uçtan ileri taşmaz)
+        val x = sx(tip) - ux * l; val y = sy(tip) - uy * l
         for (sgn in intArrayOf(-1, 1)) {
             path.reset()
             path.moveTo(x + nx * d(6f) * sgn, y + ny * d(6f) * sgn)
@@ -364,9 +365,9 @@ class ArmView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = nul
         if (x < panelW() + d(8f)) return null   // panel bölgesi
         val pts = ArmKinematics.points(shoulder, elbow, wrist, len)
         val p = toWorld(x, y)
-        // el kısa olduğu için uç bölgesine (kıskaç dahil) biraz pay
+        // uç bölgesine (parmak uçları) küçük dokunma payı
         val tip = pts[3]
-        val handExtra = Point(tip.x + (tip.x - pts[2].x) * 0.5, tip.y + (tip.y - pts[2].y) * 0.5)
+        val handExtra = Point(tip.x + (tip.x - pts[2].x) * 0.2, tip.y + (tip.y - pts[2].y) * 0.2)
         val dists = doubleArrayOf(
             ArmKinematics.elbowCorner(shoulder, len).let {
                 min(ArmKinematics.distanceToSegment(p, pts[0], it), ArmKinematics.distanceToSegment(p, it, pts[1]))

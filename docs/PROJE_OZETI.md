@@ -258,7 +258,7 @@ Telemetri yalnız bağlantı canlıyken gönderilir.
 
 ## 8. Android uygulaması
 
-Kaynak: [`android/`](../android) · APK: [`release/RobotKolRover-v1.2.apk`](../release/RobotKolRover-v1.2.apk)
+Kaynak: [`android/`](../android) · APK: [`release/RobotKolRover-v1.3.apk`](../release/RobotKolRover-v1.3.apk)
 
 ### 8.1 Teknik özet
 
@@ -475,8 +475,8 @@ Servo açıları; sıra: Kök, Omuz (A1; A2 = 180 − A1), Dirsek, Bilek, Rotasy
 | Ev / Park | 90 | 100 | 90 | 70 | 90 | 30 | Açılış / sürüş sırasında güvenli |
 | Kalibrasyon (90°, kıskaç orta) | 90 | 90 | 90 | 90 | 90 | 30 | Servo kollarını takmak için (kıskaç 0..65 ortası) |
 | Öne uzan | 90 | 30 | 180 | 90 | 90 | 5 | Uzak erişim, kıskaç açık |
-| Yerden al | 90 | 45 | 110 | 50 | 90 | 5 | El yere doğru, kıskaç açık |
-| Kavra | 90 | 45 | 110 | 50 | 90 | 60 | Aynı konumda kıskaç kapalı |
+| Yerden al | 90 | 45 | 110 | 60 | 90 | 5 | El yere doğru, kıskaç açık |
+| Kavra | 90 | 45 | 110 | 60 | 90 | 60 | Aynı konumda kıskaç kapalı |
 | Taşıma | 90 | 120 | 120 | 60 | 90 | 60 | Nesne gövdeye yakın, yukarıda |
 | Sola bak | 150 | 100 | 150 | 80 | 90 | 30 | Kök sola |
 | Sağa bak | 30 | 100 | 150 | 80 | 90 | 30 | Kök sağa |
@@ -559,8 +559,8 @@ Ekran görüntüleri `docs/img/` altındadır.
 ## 13. Derleme, kurulum ve yükleme
 
 ### Telefona kurulum
-1. `release/RobotKolRover-v1.2.apk` dosyasını telefona aktarın.
-   SHA-256: `c621ca7182e9072eb5a532a00e8e5752c1e427061499d04681813b31835995f7`
+1. `release/RobotKolRover-v1.3.apk` dosyasını telefona aktarın.
+   SHA-256: `2d6b1308d62410f9a441c417d2709ef2e02a03d5e6c2f2eb3b2c10111cc2b584`
 2. "Bilinmeyen kaynaklardan yükleme" iznini verin, kurun.
 3. Bluetooth ayarlarından HC-05'i eşleştirin.
 4. Uygulama → **Bağlan** → HC-05.
@@ -595,12 +595,13 @@ Android Studio ile `android/` klasörünü açmak da yeterlidir.
 1. **Güç testi (kol takılı değil):** Slave'e güç verin; servolar 250 ms arayla tek tek ev açısına gitmeli, Uno resetlenmemeli.
 2. **Servo kollarını takma:** Uygulamada **Kalibrasyon (90°, kıskaç orta)** → servo kollarını bu konumda takın (kıskaç 30°).
 3. **Omuz ayna testi:** Omuzu yavaş hızda 60↔120 arasında oynatın. A1/A2 zorlanıyor, ısınıyor ya da vınlıyorsa `SHOULDER_A2_TRIM`'i ±1–5° ayarlayın.
-4. **Yön testi:** Her kontrolü küçük adımlarla oynatın; ters giden eklemi **Ayarlar**'dan ters işaretleyin.
-5. **Sınır testi:** **Ayarlar → Eklem sınırları**, *Canlı* açık: her eklemin MIN/MAKS değerini −/+ ile mekanik uca kadar götürün, çarpışma/zorlanmadan hemen önce bırakıp **Kaydet**. Donanım sınırının kendisi yanlışsa `JOINT_MIN/MAX` (slave) ve `Joint.kt` birlikte değişir.
-6. **Duruş testi:** Her referans duruşu uygulayın; düzeltin, **Şu anki açılar** ile değerleri not alın, **Mevcut duruşu kaydet** ile saklayın. Doğrulanan değerler sonraki sürümde `PoseLibrary.kt`'ye işlenecek.
-7. **Sürüş testi:** Tekerlekler havadayken iki sürgüyü deneyin; yön yanlışsa Ayarlar → motor ters. Sonra yerde düşük hızla.
-8. **Güvenlik testi:** Sürerken Bluetooth'u kapatın → rover 0.6 s içinde durmalı. ACİL DUR → motor durmalı, kol kilitlenmeli.
-9. **Yük testi:** Kol uzanmışken sürüş + kavrama; Uno resetleniyor veya HC-05 kopuyorsa güç beslemesini güçlendirin (§15).
+4. **Montaj açısı ölçümü:** Kalibrasyon pozunda (omuz ve dirsek 90°) ölçün: (a) üst kol gövdesinin yataya göre açısı — kod omuz servo açısını doğrudan üst kol açısı kabul eder; STEP montajında gövde orta ekseni 100° görünüyor, servo 90°'de ~10° fark varsa omuz ofseti eklenmeli; (b) ön kol ile üst kol gövdesi arasındaki açı → `ArmKinematics.ELBOW_MOUNT_DEG`.
+5. **Yön testi:** Her kontrolü küçük adımlarla oynatın; ters giden eklemi **Ayarlar**'dan ters işaretleyin.
+6. **Sınır testi:** **Ayarlar → Eklem sınırları**, *Canlı* açık: her eklemin MIN/MAKS değerini −/+ ile mekanik uca kadar götürün, çarpışma/zorlanmadan hemen önce bırakıp **Kaydet**. Donanım sınırının kendisi yanlışsa `JOINT_MIN/MAX` (slave) ve `Joint.kt` birlikte değişir.
+7. **Duruş testi:** Her referans duruşu uygulayın; düzeltin, **Şu anki açılar** ile değerleri not alın, **Mevcut duruşu kaydet** ile saklayın. Doğrulanan değerler sonraki sürümde `PoseLibrary.kt`'ye işlenecek.
+8. **Sürüş testi:** Tekerlekler havadayken iki sürgüyü deneyin; yön yanlışsa Ayarlar → motor ters. Sonra yerde düşük hızla.
+9. **Güvenlik testi:** Sürerken Bluetooth'u kapatın → rover 0.6 s içinde durmalı. ACİL DUR → motor durmalı, kol kilitlenmeli.
+10. **Yük testi:** Kol uzanmışken sürüş + kavrama; Uno resetleniyor veya HC-05 kopuyorsa güç beslemesini güçlendirin (§15).
 
 ---
 
@@ -616,7 +617,7 @@ Android Studio ile `android/` klasörünü açmak da yeterlidir.
 | 6 | 3S pil 12.6 V | Uno VIN için sınırda, regülatör ısınır | İsteğe bağlı 7–9 V buck |
 | 7 | Far LED'leri | 4 LED'i doğrudan pinden sürmek pin akımını aşar | NPN transistör / MOSFET |
 | 8 | Pil izleme yok | Pil gerilimi ölçülmüyor | İleride bölücü + A0 ile eklenebilir |
-| 9 | Dirsek montaj açısı kabul | Segment boyları STEP'ten alındı; `ELBOW_MOUNT_DEG` hâlâ 90° kabul | Servo 90°'de açı ölçülüp girilecek |
+| 9 | Montaj açıları kabul | Segment boyları STEP'ten alındı; `ELBOW_MOUNT_DEG` hâlâ 90° kabul, omuz servo açısı = üst kol açısı kabul (STEP'te gövde 100°) | §14 adım 4'te ölçülüp girilecek |
 | 10 | APK debug imzalı | Play Store'a uygun değil | Gerekirse sürüm anahtarı oluşturulur |
 | 11 | Yalnız Android | HC-05 klasik Bluetooth; iOS desteklemez | iOS için HM-10 (BLE) gerekir |
 
@@ -628,7 +629,7 @@ Android Studio ile `android/` klasörünü açmak da yeterlidir.
 robotkol-kontrol/
 ├── README.md                          Hızlı başlangıç, arayüz özeti, duruşlar, derleme
 ├── release/
-│   └── RobotKolRover-v1.2.apk         Kurulabilir uygulama
+│   └── RobotKolRover-v1.3.apk         Kurulabilir uygulama
 ├── firmware/
 │   ├── rover_master/rover_master.ino  Master Uno
 │   └── rover_slave/rover_slave.ino    Slave Uno
@@ -673,6 +674,8 @@ robotkol-kontrol/
     hazır duruşların dirsek değerleri aynı görünümü koruyacak şekilde +90 kaydırıldı.
 13. v1.2: kıskaç donanım aralığı 0..65 (slave + uygulama; ev 30, açık ≈5, kapalı ≈60);
     **Ayarlar → Eklem sınırları** ekranı (her eklem için min/maks, canlı önizleme, telefonda kalıcı).
+14. v1.3: segment boyları Rover_Montaj.STEP'ten gerçek ölçülere alındı (üst kol 194,3, çıkıntı 47,5, ön kol 140,0, el 133,7 mm);
+    kıskaç çizimi parmak ucunda bitecek şekilde düzeltildi; "Yerden al"/"Kavra" bileği 50 → 60 (uzayan el zemin çizgisinin altına inmesin diye).
 
 ### Sonraki adımlar
 
@@ -681,5 +684,5 @@ robotkol-kontrol/
 - [x] Segment boyları ve dirsek çıkıntısı STEP'ten alındı (`ArmKinematics.UPPER_MM = 194.3`, `ELBOW_OFFSET_MM = 47.5`, `FORE_MM = 140.0`, `HAND_MM = 133.7`).
 - [ ] Dirsek montaj açısını (`ArmKinematics.ELBOW_MOUNT_DEG`) gerçek koldan ölç (servo 90°'de ön kol ile üst kol gövdesi arasındaki açı).
 - [ ] Sahada bulunan eklem sınırlarını Eklem sınırları ekranından kaydet; gerekirse donanım sınırlarını (slave + `Joint.kt`) daralt.
-- [ ] İsteğe bağlı: gerçek segment boyları, pil gerilimi telemetrisi, far için transistör.
+- [ ] İsteğe bağlı: pil gerilimi telemetrisi, far için transistör.
 - [ ] Repoyu public yapmak (GitHub → Settings → General → Danger Zone → Change visibility).

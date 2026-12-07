@@ -19,7 +19,7 @@ Ayrıntılı plan, pin tabloları, protokol ve tespit edilen donanım riskleri: 
 
 | Yol | İçerik |
 |---|---|
-| `release/RobotKolRover-v1.2.apk` | Telefona kurulacak hazır APK |
+| `release/RobotKolRover-v1.3.apk` | Telefona kurulacak hazır APK |
 | `firmware/rover_master/` | Master Uno (HC-05, L293D, I2C master) |
 | `firmware/rover_slave/` | Slave Uno (7 servo, I2C slave 0x08) |
 | `android/` | Android Studio / Gradle projesi |
@@ -36,7 +36,7 @@ Ayrıntılı plan, pin tabloları, protokol ve tespit edilen donanım riskleri: 
 3. Kabloları [docs/PLAN.md §3](docs/PLAN.md#3-bağlantı-tablosu) tablosuna göre bağlayın.
    Unutmayın: iki Uno'nun GND'si ortak, HC-05 RX hattında 1k/2k bölücü, servolar ayrı güçlü beslemede.
 4. Telefonda Bluetooth ayarlarından **HC-05**'i eşleştirin (PIN: 1234 veya 0000).
-5. `release/RobotKolRover-v1.2.apk` dosyasını telefona kurun ("bilinmeyen kaynaklar" izni gerekebilir),
+5. `release/RobotKolRover-v1.3.apk` dosyasını telefona kurun ("bilinmeyen kaynaklar" izni gerekebilir),
    uygulamada **Bağlan** → HC-05'i seçin. Üst çubukta "Kol ● hazır" görünmelidir.
 
 ## Arayüz
@@ -64,8 +64,8 @@ Sıra: Kök, Omuz (A1; A2 = 180 − A1), Dirsek, Bilek, Rotasyon, Kıskaç
 | Ev / Park | 90, 100, 90, 70, 90, 30 |
 | Kalibrasyon (90°, kıskaç orta) | 90, 90, 90, 90, 90, 30 |
 | Öne uzan | 90, 30, 180, 90, 90, 5 |
-| Yerden al | 90, 45, 110, 50, 90, 5 |
-| Kavra | 90, 45, 110, 50, 90, 60 |
+| Yerden al | 90, 45, 110, 60, 90, 5 |
+| Kavra | 90, 45, 110, 60, 90, 60 |
 | Taşıma | 90, 120, 120, 60, 90, 60 |
 | Sola bak / Sağa bak | 150 / 30, 100, 150, 80, 90, 30 |
 
