@@ -31,8 +31,8 @@ Ayrıntılı plan, pin tabloları, protokol ve tespit edilen donanım riskleri: 
 
 1. **Slave Uno**'ya `firmware/rover_slave/rover_slave.ino` yükleyin (kütüphane: *Servo*).
 2. **Master Uno**'ya `firmware/rover_master/rover_master.ino` yükleyin.
-   L293D **Motor Shield** kullanıyorsanız dosyanın başında
-   `#define MOTOR_DRIVER DRIVER_L293D_SHIELD` yapın (varsayılan: çıplak L293D entegresi).
+   Varsayılan sürücü L293D **Motor Shield**'dir. Çıplak L293D entegresi kullanıyorsanız dosyanın başında
+   `#define MOTOR_DRIVER DRIVER_L293D_IC` yapın.
 3. Kabloları [docs/PLAN.md §3](docs/PLAN.md#3-bağlantı-tablosu) tablosuna göre bağlayın.
    Unutmayın: iki Uno'nun GND'si ortak, HC-05 RX hattında 1k/2k bölücü, servolar ayrı güçlü beslemede.
 4. Telefonda Bluetooth ayarlarından **HC-05**'i eşleştirin (PIN: 1234 veya 0000).

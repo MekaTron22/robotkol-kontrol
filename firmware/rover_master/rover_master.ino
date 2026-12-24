@@ -14,7 +14,7 @@
 // ---------------- Motor sürücü seçimi ----------------
 #define DRIVER_L293D_IC     1   // çıplak L293D entegresi / küçük modül
 #define DRIVER_L293D_SHIELD 2   // Adafruit v1 uyumlu "L293D Motor Shield" (74HC595'li)
-#define MOTOR_DRIVER DRIVER_L293D_IC
+#define MOTOR_DRIVER DRIVER_L293D_SHIELD
 
 // Motor yönü ters dönüyorsa true yapın
 const bool INVERT_LEFT  = false;

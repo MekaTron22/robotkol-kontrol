@@ -158,7 +158,7 @@ Dosya: [`firmware/rover_master/rover_master.ino`](../firmware/rover_master/rover
 
 | Sabit | Varsayılan | Anlamı |
 |---|---|---|
-| `MOTOR_DRIVER` | `DRIVER_L293D_IC` | `DRIVER_L293D_SHIELD` yapılırsa shield (74HC595) sürülür |
+| `MOTOR_DRIVER` | `DRIVER_L293D_SHIELD` | Shield (74HC595) sürülür; `DRIVER_L293D_IC` yapılırsa çıplak entegre |
 | `INVERT_LEFT` / `INVERT_RIGHT` | `false` | Motor yönünü yazılımda ters çevirir |
 | `LINK_TIMEOUT_MS` | 600 | Bu süre paket gelmezse motorlar durur |
 | `TELEMETRY_MS` | 400 | Telefona telemetri aralığı |
@@ -567,7 +567,7 @@ Ekran görüntüleri `docs/img/` altındadır.
 
 ### Arduino yükleme
 1. **Slave** önce: `firmware/rover_slave/rover_slave.ino` (Kart: Arduino Uno, kütüphane: Servo).
-2. **Master**: `firmware/rover_master/rover_master.ino`. Shield kullanıyorsanız `MOTOR_DRIVER` satırını değiştirin.
+2. **Master**: `firmware/rover_master/rover_master.ino`. Varsayılan L293D Motor Shield; çıplak entegre için `MOTOR_DRIVER` satırını değiştirin.
 3. HC-05 D9/D10'da olduğu için yükleme sırasında sökmeye gerek yok.
 4. Master'ın seri monitöründe (115200) "Slave bulundu" görülmelidir.
 
