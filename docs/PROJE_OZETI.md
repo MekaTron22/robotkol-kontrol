@@ -70,6 +70,22 @@ Kullanıcı gereksinimleri (sohbetten):
 | Buck dönüştürücü (≥5 A, 5.5–6 V önerilir) | 1 | Servo beslemesi |
 | LED (far) + 220 Ω | 4 | A1 üzerinden (4 LED için transistör önerilir) |
 
+### Satın alma kararı (Aralık 2026)
+
+Elde olan: 2× Uno, HC-05, 7 servo (lehimli), **L293D Motor Shield** (firmware varsayılanı), 2 tekerlek, multimetre.
+Kullanılmayacak: sarhoş teker, ayrı şasi, HC-05 1k/2k bölücü, kalın kablo, far LED'leri, Uno için ayrı buck.
+
+| Mağaza | Ürün | Adet |
+|---|---|---|
+| Robolink Market | LG INR18650MJ1 3500 mAh 10 A | 3 |
+| Robolink Market | 3'lü 18650 yuva, 3S 20A BMS, 3S 12.6 V 2 A Type-C şarj modülü | 1'er |
+| Robolink Market | XL4016 8 A buck (servo, 5.5–6 V), 2200 µF 25 V kondansatör | 1'er |
+| Robolink Market | 6x30 10 A sigorta + yuva, açma-kapama anahtarı, XT60 erkek + dişi | 1'er |
+| Robotistan | 12V 35mm 200 RPM redüktörlü motor (JGB37-520, encodersiz, 6 mm D mil) | 2 |
+
+Tahmini toplam ≈ 2.250 TL + 2 kargo. Notlar: 2 tekerlekle rover için üçüncü destek noktası (kızak) gerekir;
+servo güç hattını ince jumper ile taşımayın; HC-05 bölücüsüz bağlandı (uzun vadeli risk, §15/3).
+
 ### Orijinal PDF şemasından farklar
 
 | Orijinal (PDF) | Bu proje |
